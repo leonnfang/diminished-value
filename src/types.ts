@@ -13,8 +13,17 @@ export type LocalFile = {
 
 export type TextDraft = {
   ownerName: string
+  ownerPhone: string
+  ownerEmail: string
+  ownerStreet: string
+  ownerCity: string
+  ownerZip: string
   vehicle: string
   insurer: string
+  defendantName: string
+  defendantStreet: string
+  defendantCity: string
+  defendantZip: string
   claimNumber: string
   accidentDate: string
   accidentDescription: string

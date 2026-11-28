@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { useNavigate } from "react-router-dom"
 import { useClaim } from "../claim-context"
+import { DocumentTray } from "../components/DocumentTray"
 import { EstimateField } from "../components/EstimateField"
 import { buildSettlementEmail } from "../email"
 import { usePageTitle } from "../use-page-title"
@@ -9,16 +10,11 @@ export function SettlementPage() {
   usePageTitle("Settlement email")
   const navigate = useNavigate()
   const { text, files, amount } = useClaim()
-  const [attempted, setAttempted] = useState(false)
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState("")
   const bodyRef = useRef<HTMLTextAreaElement>(null)
   const timer = useRef<number | undefined>(undefined)
-  const draft = amount !== null ? buildSettlementEmail(text, amount) : null
-  const error =
-    attempted && amount === null
-      ? "Enter an amount greater than zero, such as 1800. This site will not calculate one for you."
-      : ""
+  const draft = buildSettlementEmail(text, amount)
 
   useEffect(() => {
     return () => window.clearTimeout(timer.current)
@@ -26,11 +22,6 @@ export function SettlementPage() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (amount === null) {
-      setAttempted(true)
-      document.getElementById("estimate")?.focus()
-      return
-    }
     navigate("/appraisal")
   }
 
@@ -60,7 +51,8 @@ export function SettlementPage() {
         not calculate a legally reliable number, and it does not send the email.
       </p>
       <form className="stack" onSubmit={onSubmit} noValidate>
-        <EstimateField error={error} />
+        <EstimateField />
+        <DocumentTray />
         <div className="email-sheet">
           <p className="email-subject">
             <span>Subject</span>

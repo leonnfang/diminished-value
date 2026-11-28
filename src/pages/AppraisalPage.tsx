@@ -1,13 +1,14 @@
 import { useNavigate } from "react-router-dom"
 import { useClaim } from "../claim-context"
+import { DocumentTray } from "../components/DocumentTray"
 import { ExternalLink } from "../components/ExternalLink"
-import { appraiserMapsUrl, appraiserQuery } from "../format"
+import { appraiserEmbedUrl, appraiserMapsUrl, appraiserQuery } from "../format"
 import { usePageTitle } from "../use-page-title"
 
 export function AppraisalPage() {
   usePageTitle("Independent appraisal")
   const navigate = useNavigate()
-  const { text } = useClaim()
+  const { text, update } = useClaim()
   const query = appraiserQuery(text.appraiserCity)
   const mapsUrl = appraiserMapsUrl(text.appraiserCity)
   const filing = text.path === "file"
@@ -36,14 +37,32 @@ export function AppraisalPage() {
       <section className="callout">
         <h2>Find appraisers near you</h2>
         <p>
-          This opens Google Maps in a new tab and searches for{" "}
-          <strong>{query}</strong>. There is no map account connected to this
-          site. You choose who to contact.
+          The map below is a Google Maps search for <strong>{query}</strong>.
+          No map account is connected to this site. You choose who to contact.
+          If you leave the city blank, the search starts near Washington, DC.
         </p>
+        <div className="field">
+          <label htmlFor="mapCity">City</label>
+          <input
+            id="mapCity"
+            maxLength={120}
+            value={text.appraiserCity}
+            onChange={(event) => update({ appraiserCity: event.target.value })}
+          />
+        </div>
+        <iframe
+          className="map-frame"
+          title="Map of diminished value appraisers"
+          src={appraiserEmbedUrl(text.appraiserCity)}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          data-testid="appraiser-map"
+        />
         <ExternalLink className="button" href={mapsUrl} testId="maps-link">
-          Search appraisers on Google Maps
+          Open this search in Google Maps
         </ExternalLink>
       </section>
+      <DocumentTray />
       <div className="actions">
         <button
           type="button"

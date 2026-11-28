@@ -2,7 +2,13 @@ import { useState, type FormEvent } from "react"
 import { useNavigate } from "react-router-dom"
 import { useClaim } from "../claim-context"
 import { CourtLinkList } from "../components/CourtLinkList"
+import { DocumentTray } from "../components/DocumentTray"
 import { EstimateField } from "../components/EstimateField"
+import {
+  buildInformationDraft,
+  buildStatementDraft,
+  downloadPdf,
+} from "../court-drafts"
 import { SMALL_CLAIMS_LIMIT } from "../copy"
 import { formatMoney } from "../format"
 import { usePageTitle } from "../use-page-title"
@@ -10,21 +16,39 @@ import { usePageTitle } from "../use-page-title"
 export function FileClaimPage() {
   usePageTitle("File a claim")
   const navigate = useNavigate()
-  const { amount } = useClaim()
-  const [attempted, setAttempted] = useState(false)
-  const error =
-    attempted && amount === null
-      ? "Enter an amount greater than zero, such as 1800. This site will not calculate one for you."
-      : ""
+  const { text, files, amount, update } = useClaim()
+  const [draftError, setDraftError] = useState("")
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (amount === null) {
-      setAttempted(true)
-      document.getElementById("estimate")?.focus()
-      return
-    }
     navigate("/next")
+  }
+
+  async function downloadStatement() {
+    setDraftError("")
+    try {
+      const names = [...files.accident, ...files.repaired, ...files.invoice].map(
+        (file) => file.name,
+      )
+      downloadPdf(
+        await buildStatementDraft(text, amount, names),
+        "dc-small-claims-statement-draft.pdf",
+      )
+    } catch {
+      setDraftError("The draft could not be created in this browser. Try again.")
+    }
+  }
+
+  async function downloadSheet() {
+    setDraftError("")
+    try {
+      downloadPdf(
+        await buildInformationDraft(text, amount),
+        "dc-small-claims-information-draft.pdf",
+      )
+    } catch {
+      setDraftError("The draft could not be created in this browser. Try again.")
+    }
   }
 
   return (
@@ -67,7 +91,133 @@ export function FileClaimPage() {
       </section>
 
       <form className="stack section-gap" onSubmit={onSubmit} noValidate>
-        <EstimateField error={error} />
+        <EstimateField />
+        <section>
+          <h2>Draft small-claims forms</h2>
+          <p>
+            If you choose the small-claims path, this page can write two draft
+            PDFs from the answers in this tab: a Statement of Claim and a Small
+            Claims Information Sheet. Blank lines stay blank. These are drafts
+            for the DC courts forms. They are not the official forms, and this
+            website does not file them.
+          </p>
+          <div className="field-row">
+            <div className="field">
+              <label htmlFor="ownerPhone">Your phone</label>
+              <input
+                id="ownerPhone"
+                maxLength={40}
+                value={text.ownerPhone}
+                onChange={(event) => update({ ownerPhone: event.target.value })}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="ownerEmail">Your email</label>
+              <input
+                id="ownerEmail"
+                maxLength={160}
+                value={text.ownerEmail}
+                onChange={(event) => update({ ownerEmail: event.target.value })}
+              />
+            </div>
+          </div>
+          <div className="field">
+            <label htmlFor="ownerStreet">Your street address</label>
+            <input
+              id="ownerStreet"
+              maxLength={160}
+              value={text.ownerStreet}
+              onChange={(event) => update({ ownerStreet: event.target.value })}
+            />
+          </div>
+          <div className="field-row">
+            <div className="field">
+              <label htmlFor="ownerCity">Your city</label>
+              <input
+                id="ownerCity"
+                maxLength={80}
+                value={text.ownerCity}
+                onChange={(event) => update({ ownerCity: event.target.value })}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="ownerZip">Your ZIP code</label>
+              <input
+                id="ownerZip"
+                maxLength={20}
+                value={text.ownerZip}
+                onChange={(event) => update({ ownerZip: event.target.value })}
+              />
+            </div>
+          </div>
+          <div className="field">
+            <label htmlFor="defendantName">Defendant name</label>
+            <p className="hint" id="defendantName-hint">
+              The insurer or person you would name. If you leave this blank, the
+              draft uses the insurance company from the first step.
+            </p>
+            <input
+              id="defendantName"
+              maxLength={160}
+              value={text.defendantName}
+              aria-describedby="defendantName-hint"
+              onChange={(event) => update({ defendantName: event.target.value })}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="defendantStreet">Defendant street</label>
+            <input
+              id="defendantStreet"
+              maxLength={160}
+              value={text.defendantStreet}
+              onChange={(event) => update({ defendantStreet: event.target.value })}
+            />
+          </div>
+          <div className="field-row">
+            <div className="field">
+              <label htmlFor="defendantCity">Defendant city</label>
+              <input
+                id="defendantCity"
+                maxLength={80}
+                value={text.defendantCity}
+                onChange={(event) => update({ defendantCity: event.target.value })}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="defendantZip">Defendant ZIP code</label>
+              <input
+                id="defendantZip"
+                maxLength={20}
+                value={text.defendantZip}
+                onChange={(event) => update({ defendantZip: event.target.value })}
+              />
+            </div>
+          </div>
+          <div className="actions">
+            <button
+              type="button"
+              className="button"
+              data-testid="download-statement"
+              onClick={() => void downloadStatement()}
+            >
+              Download Statement of Claim draft
+            </button>
+            <button
+              type="button"
+              className="button button-secondary"
+              data-testid="download-sheet"
+              onClick={() => void downloadSheet()}
+            >
+              Download Information Sheet draft
+            </button>
+          </div>
+          {draftError ? (
+            <p className="error" role="alert">
+              {draftError}
+            </p>
+          ) : null}
+        </section>
+        <DocumentTray />
         {amount !== null && amount > SMALL_CLAIMS_LIMIT ? (
           <p className="note" data-testid="amount-branch">
             The estimate you typed is {formatMoney(amount)}, which is more than

@@ -9,8 +9,8 @@ export function PathPage() {
 
   return (
     <article className="page page-wide">
-      <p className="kicker">Step 3 · Path</p>
-      <h1>Two ways to proceed in DC</h1>
+      <p className="kicker">DC courts only</p>
+      <h1>Two ways to proceed in DC courts</h1>
       <p className="lede">
         As a general matter, District of Columbia law lets a vehicle owner seek
         the loss in market value that can remain after a repair. People call that

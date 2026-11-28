@@ -5,8 +5,8 @@ import { Layout } from "./components/Layout"
 import { AppraisalPage } from "./pages/AppraisalPage"
 import { FileClaimPage } from "./pages/FileClaimPage"
 import { HomePage } from "./pages/HomePage"
+import { DonePage } from "./pages/DonePage"
 import { IntakePage } from "./pages/IntakePage"
-import { JurisdictionPage } from "./pages/JurisdictionPage"
 import { NextStepPage } from "./pages/NextStepPage"
 import { OutsideDcPage } from "./pages/OutsideDcPage"
 import { PathPage } from "./pages/PathPage"
@@ -25,14 +25,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/intake" element={<IntakePage />} />
-            <Route
-              path="/jurisdiction"
-              element={
-                <Gate need="place">
-                  <JurisdictionPage />
-                </Gate>
-              }
-            />
+            <Route path="/jurisdiction" element={<Navigate to="/intake" replace />} />
             <Route
               path="/outside-dc"
               element={
@@ -78,6 +71,14 @@ export default function App() {
               element={
                 <Gate need="next">
                   <NextStepPage />
+                </Gate>
+              }
+            />
+            <Route
+              path="/done"
+              element={
+                <Gate need="done">
+                  <DonePage />
                 </Gate>
               }
             />

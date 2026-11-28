@@ -2,35 +2,32 @@ import type { ClaimPath, TextDraft } from "./types"
 
 export function stepsFor(path: ClaimPath): { href: string; label: string }[] {
   const head = [
-    { href: "/intake", label: "Intake" },
-    { href: "/jurisdiction", label: "Place" },
+    { href: "/intake", label: "Start" },
     { href: "/path", label: "Path" },
+  ]
+  const tail = [
+    { href: "/next", label: "Next" },
+    { href: "/done", label: "Done" },
   ]
   if (path === "file") {
     return [
       ...head,
       { href: "/appraisal", label: "Appraisal" },
       { href: "/file", label: "File" },
-      { href: "/next", label: "Next" },
+      ...tail,
     ]
   }
   return [
     ...head,
     { href: "/settlement", label: "Settle" },
     { href: "/appraisal", label: "Appraisal" },
-    { href: "/next", label: "Next" },
+    ...tail,
   ]
 }
 
-export function resumeHref(
-  text: TextDraft,
-  intakeComplete: boolean,
-  hasEstimate: boolean,
-): string {
-  if (!intakeComplete) return "/intake"
+export function resumeHref(text: TextDraft): string {
   if (text.jurisdiction === "other") return "/outside-dc"
-  if (text.jurisdiction !== "dc") return "/jurisdiction"
-  if (text.path === "settlement") return hasEstimate ? "/appraisal" : "/settlement"
-  if (text.path === "file") return hasEstimate ? "/file" : "/appraisal"
-  return "/path"
+  if (text.path === "settlement") return "/settlement"
+  if (text.path === "file") return "/file"
+  return "/intake"
 }

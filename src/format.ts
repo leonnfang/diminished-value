@@ -38,13 +38,18 @@ export function formatBytes(size: number): string {
 }
 
 export function appraiserQuery(city: string): string {
-  const place = city.trim().replace(/\s+/g, " ")
-  return place ? `diminished value appraiser near ${place}` : "diminished value appraiser"
+  const place = city.trim().replace(/\s+/g, " ") || "Washington, DC"
+  return `diminished value appraiser near ${place}`
 }
 
 /** Google Maps search URL. No API key. */
 export function appraiserMapsUrl(city: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(appraiserQuery(city))}`
+}
+
+/** Embedded map. No API key. */
+export function appraiserEmbedUrl(city: string): string {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(appraiserQuery(city))}&z=12&output=embed`
 }
 
 export function todayIso(): string {

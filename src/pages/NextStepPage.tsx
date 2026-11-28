@@ -132,6 +132,22 @@ export function NextStepPage() {
           </div>
         </>
       )}
+      <section className="complete-banner">
+        <h2>End the guide</h2>
+        <p>
+          Finished opens a confirmation page. That means you have completed this
+          website. It does not file a case, send an email, or take any step with
+          the court or the insurer.
+        </p>
+        <button
+          type="button"
+          className="button"
+          data-testid="finished"
+          onClick={() => navigate("/done")}
+        >
+          Finished
+        </button>
+      </section>
     </article>
   )
 }

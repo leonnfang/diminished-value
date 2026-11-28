@@ -16,8 +16,6 @@ import type {
   LocalFile,
   TextDraft,
 } from "./types"
-import { intakeErrors, hasErrors } from "./validate"
-
 const STORAGE_KEY = "after-the-repair-draft"
 const MAX_FILES = 8
 const MAX_BYTES = 15 * 1024 * 1024
@@ -26,8 +24,17 @@ const INVOICE_EXT = /\.(jpe?g|png|gif|webp|heic|heif|pdf)$/i
 
 const EMPTY_TEXT: TextDraft = {
   ownerName: "",
+  ownerPhone: "",
+  ownerEmail: "",
+  ownerStreet: "",
+  ownerCity: "",
+  ownerZip: "",
   vehicle: "",
   insurer: "",
+  defendantName: "",
+  defendantStreet: "",
+  defendantCity: "",
+  defendantZip: "",
   claimNumber: "",
   accidentDate: "",
   accidentDescription: "",
@@ -63,8 +70,17 @@ function loadText(): TextDraft {
     const data = parsed as Record<string, unknown>
     return {
       ownerName: readString(data.ownerName, 120),
+      ownerPhone: readString(data.ownerPhone, 40),
+      ownerEmail: readString(data.ownerEmail, 160),
+      ownerStreet: readString(data.ownerStreet, 160),
+      ownerCity: readString(data.ownerCity, 80),
+      ownerZip: readString(data.ownerZip, 20),
       vehicle: readString(data.vehicle, 120),
       insurer: readString(data.insurer, 160),
+      defendantName: readString(data.defendantName, 160),
+      defendantStreet: readString(data.defendantStreet, 160),
+      defendantCity: readString(data.defendantCity, 80),
+      defendantZip: readString(data.defendantZip, 20),
       claimNumber: readString(data.claimNumber, 80),
       accidentDate: readString(data.accidentDate, 10),
       accidentDescription: readString(data.accidentDescription, 5000),
@@ -103,7 +119,6 @@ type ClaimContextValue = {
   addFiles: (group: FileGroup, list: FileList | File[]) => string | null
   removeFile: (group: FileGroup, id: string) => void
   reset: () => void
-  intakeComplete: boolean
   amount: number | null
   hasEstimate: boolean
   dirty: boolean
@@ -199,19 +214,8 @@ export function ClaimProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const amount = parseAmount(text.estimateAmount)
-  const intakeComplete = !hasErrors(intakeErrors(text, files))
   const dirty =
-    text.ownerName !== "" ||
-    text.vehicle !== "" ||
-    text.insurer !== "" ||
-    text.claimNumber !== "" ||
-    text.accidentDate !== "" ||
-    text.accidentDescription !== "" ||
-    text.appraiserCity !== "" ||
-    text.jurisdiction !== "" ||
-    text.otherPlace !== "" ||
-    text.path !== "" ||
-    text.estimateAmount !== "" ||
+    Object.values(text).some((value) => value !== "") ||
     files.accident.length > 0 ||
     files.repaired.length > 0 ||
     files.invoice.length > 0
@@ -224,7 +228,6 @@ export function ClaimProvider({ children }: { children: ReactNode }) {
       addFiles,
       removeFile,
       reset,
-      intakeComplete,
       amount,
       hasEstimate: amount !== null,
       dirty,
@@ -236,7 +239,6 @@ export function ClaimProvider({ children }: { children: ReactNode }) {
       addFiles,
       removeFile,
       reset,
-      intakeComplete,
       amount,
       dirty,
     ],

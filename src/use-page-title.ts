@@ -3,6 +3,6 @@ import { useEffect } from "react"
 export function usePageTitle(title: string) {
   useEffect(() => {
     document.title =
-      title === "After the Repair" ? title : `${title} · After the Repair`
+      title === "DC courts" ? "After the Repair · DC courts" : `${title} · DC courts`
   }, [title])
 }

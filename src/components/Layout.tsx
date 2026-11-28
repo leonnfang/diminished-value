@@ -33,7 +33,7 @@ export function Layout() {
             </span>
             <span className="brand-text">
               <span className="brand-name">After the Repair</span>
-              <span className="brand-tag">A diminished-value guide</span>
+              <span className="brand-tag">Diminished value for DC courts only</span>
             </span>
           </Link>
           <div className="header-actions">

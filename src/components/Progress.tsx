@@ -5,7 +5,7 @@ import { stepsFor } from "../flow"
 export function Progress() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const { text, intakeComplete, hasEstimate } = useClaim()
+  const { text } = useClaim()
 
   if (pathname === "/" || pathname === "/outside-dc") return null
 
@@ -14,17 +14,11 @@ export function Progress() {
   if (index < 0) return null
 
   function openable(href: string): boolean {
-    if (href === "/intake") return true
-    if (!intakeComplete) return false
-    if (href === "/jurisdiction") return true
-    if (text.jurisdiction !== "dc") return false
-    if (href === "/path") return true
+    if (href === "/intake" || href === "/path") return true
     if (!text.path) return false
     if (href === "/settlement") return text.path === "settlement"
     if (href === "/file") return text.path === "file"
-    if (href === "/appraisal") return true
-    if (href === "/next") return hasEstimate
-    return false
+    return true
   }
 
   return (
