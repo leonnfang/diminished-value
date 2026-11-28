@@ -37,9 +37,14 @@ export function formatBytes(size: number): string {
   return `${(size / (1024 * 1024)).toFixed(1)} MB`
 }
 
+/** A city or ZIP the map can center on. The appraiser phrase is not a place, so it is not used as the map query. */
+export function mapPlace(city: string): string {
+  const place = city.trim().replace(/\s+/g, " ")
+  return place || "Washington, DC 20001"
+}
+
 export function appraiserQuery(city: string): string {
-  const place = city.trim().replace(/\s+/g, " ") || "Washington, DC"
-  return `diminished value appraiser near ${place}`
+  return `diminished value appraiser near ${mapPlace(city)}`
 }
 
 /** Google Maps search URL. No API key. */
@@ -47,9 +52,9 @@ export function appraiserMapsUrl(city: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(appraiserQuery(city))}`
 }
 
-/** Embedded map. No API key. */
+/** Embedded map of a city or ZIP. No API key. */
 export function appraiserEmbedUrl(city: string): string {
-  return `https://maps.google.com/maps?q=${encodeURIComponent(appraiserQuery(city))}&z=12&output=embed`
+  return `https://maps.google.com/maps?q=${encodeURIComponent(mapPlace(city))}&z=13&output=embed`
 }
 
 export function todayIso(): string {

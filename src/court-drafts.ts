@@ -108,6 +108,21 @@ export async function buildInformationDraft(
   ])
 }
 
+export async function buildFilledForms(
+  text: TextDraft,
+  amount: number | null,
+  fileNames: string[],
+): Promise<Uint8Array> {
+  const statement = await PDFDocument.load(await buildStatementDraft(text, amount, fileNames))
+  const sheet = await PDFDocument.load(await buildInformationDraft(text, amount))
+  const merged = await PDFDocument.create()
+  for (const source of [statement, sheet]) {
+    const copied = await merged.copyPages(source, source.getPageIndices())
+    copied.forEach((page) => merged.addPage(page))
+  }
+  return merged.save()
+}
+
 export function downloadPdf(bytes: Uint8Array, filename: string) {
   const blob = new Blob([bytes as unknown as BlobPart], { type: "application/pdf" })
   const url = URL.createObjectURL(blob)

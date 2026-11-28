@@ -1,17 +1,27 @@
+import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useClaim } from "../claim-context"
 import { DocumentTray } from "../components/DocumentTray"
 import { ExternalLink } from "../components/ExternalLink"
-import { appraiserEmbedUrl, appraiserMapsUrl, appraiserQuery } from "../format"
+import { appraiserEmbedUrl, appraiserMapsUrl, appraiserQuery, mapPlace } from "../format"
 import { usePageTitle } from "../use-page-title"
+
+const PLACE_EXAMPLES = ["20001", "20009", "Arlington, VA", "21201"]
 
 export function AppraisalPage() {
   usePageTitle("Independent appraisal")
   const navigate = useNavigate()
   const { text, update } = useClaim()
+  const [placeDraft, setPlaceDraft] = useState(text.appraiserCity)
+  const place = mapPlace(text.appraiserCity)
   const query = appraiserQuery(text.appraiserCity)
   const mapsUrl = appraiserMapsUrl(text.appraiserCity)
   const filing = text.path === "file"
+
+  function showPlace(nextPlace: string) {
+    setPlaceDraft(nextPlace)
+    update({ appraiserCity: nextPlace })
+  }
 
   return (
     <article className="page">
@@ -37,24 +47,47 @@ export function AppraisalPage() {
       <section className="callout">
         <h2>Find appraisers near you</h2>
         <p>
-          The map below is a Google Maps search for <strong>{query}</strong>.
-          No map account is connected to this site. You choose who to contact.
-          If you leave the city blank, the search starts near Washington, DC.
+          Type a city or a ZIP code. The map moves to that place. For example,
+          20001, 20009, Arlington, VA, or 21201. The button under the map opens
+          Google Maps for <strong>{query}</strong>.
         </p>
         <div className="field">
-          <label htmlFor="mapCity">City</label>
+          <label htmlFor="mapCity">City or ZIP code</label>
           <input
             id="mapCity"
             maxLength={120}
-            value={text.appraiserCity}
-            onChange={(event) => update({ appraiserCity: event.target.value })}
+            placeholder="20001 or Arlington, VA"
+            value={placeDraft}
+            onChange={(event) => setPlaceDraft(event.target.value)}
+            onBlur={() => update({ appraiserCity: placeDraft })}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault()
+                showPlace(placeDraft)
+              }
+            }}
           />
         </div>
+        <div className="place-choices">
+          {PLACE_EXAMPLES.map((example) => (
+            <button
+              key={example}
+              type="button"
+              className={place === example ? "text-button place-choice place-choice-on" : "text-button place-choice"}
+              onClick={() => showPlace(example)}
+            >
+              {example}
+            </button>
+          ))}
+        </div>
+        <button type="button" className="button button-secondary" onClick={() => showPlace(placeDraft)}>
+          Show this place
+        </button>
         <iframe
+          key={place}
           className="map-frame"
-          title="Map of diminished value appraisers"
-          src={appraiserEmbedUrl(text.appraiserCity)}
-          loading="lazy"
+          title={`Map of ${place}`}
+          src={appraiserEmbedUrl(place)}
           referrerPolicy="no-referrer-when-downgrade"
           data-testid="appraiser-map"
         />

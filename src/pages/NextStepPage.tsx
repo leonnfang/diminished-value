@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom"
 import { useClaim } from "../claim-context"
 import { CourtLinkList } from "../components/CourtLinkList"
+import { DownloadFormsButton } from "../components/DownloadFormsButton"
 import { ExternalLink } from "../components/ExternalLink"
 import { SMALL_CLAIMS_LIMIT } from "../copy"
 import { appraiserMapsUrl, formatMoney } from "../format"
@@ -113,7 +114,8 @@ export function NextStepPage() {
           </p>
           <CourtLinkList />
           <div className="actions">
-            <button type="button" className="button" onClick={() => navigate("/file")}>
+            <DownloadFormsButton />
+            <button type="button" className="button button-secondary" onClick={() => navigate("/file")}>
               Back to the forms
             </button>
             <ExternalLink className="button button-secondary" href={mapsUrl}>

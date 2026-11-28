@@ -1,14 +1,10 @@
-import { useState, type FormEvent } from "react"
+import { type FormEvent } from "react"
 import { useNavigate } from "react-router-dom"
 import { useClaim } from "../claim-context"
 import { CourtLinkList } from "../components/CourtLinkList"
 import { DocumentTray } from "../components/DocumentTray"
+import { DownloadFormsButton } from "../components/DownloadFormsButton"
 import { EstimateField } from "../components/EstimateField"
-import {
-  buildInformationDraft,
-  buildStatementDraft,
-  downloadPdf,
-} from "../court-drafts"
 import { SMALL_CLAIMS_LIMIT } from "../copy"
 import { formatMoney } from "../format"
 import { usePageTitle } from "../use-page-title"
@@ -16,39 +12,11 @@ import { usePageTitle } from "../use-page-title"
 export function FileClaimPage() {
   usePageTitle("File a claim")
   const navigate = useNavigate()
-  const { text, files, amount, update } = useClaim()
-  const [draftError, setDraftError] = useState("")
+  const { text, amount, update } = useClaim()
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     navigate("/next")
-  }
-
-  async function downloadStatement() {
-    setDraftError("")
-    try {
-      const names = [...files.accident, ...files.repaired, ...files.invoice].map(
-        (file) => file.name,
-      )
-      downloadPdf(
-        await buildStatementDraft(text, amount, names),
-        "dc-small-claims-statement-draft.pdf",
-      )
-    } catch {
-      setDraftError("The draft could not be created in this browser. Try again.")
-    }
-  }
-
-  async function downloadSheet() {
-    setDraftError("")
-    try {
-      downloadPdf(
-        await buildInformationDraft(text, amount),
-        "dc-small-claims-information-draft.pdf",
-      )
-    } catch {
-      setDraftError("The draft could not be created in this browser. Try again.")
-    }
   }
 
   return (
@@ -93,13 +61,13 @@ export function FileClaimPage() {
       <form className="stack section-gap" onSubmit={onSubmit} noValidate>
         <EstimateField />
         <section>
-          <h2>Draft small-claims forms</h2>
+          <h2>Download filled forms</h2>
           <p>
-            If you choose the small-claims path, this page can write two draft
-            PDFs from the answers in this tab: a Statement of Claim and a Small
-            Claims Information Sheet. Blank lines stay blank. These are drafts
-            for the DC courts forms. They are not the official forms, and this
-            website does not file them.
+            One PDF contains a Statement of Claim and a Small Claims Information
+            Sheet filled with the name, addresses, vehicle, story, and amount in
+            this tab. Blank lines stay blank. These are drafts for the DC courts
+            forms. They are not the official forms, and this website does not
+            file them.
           </p>
           <div className="field-row">
             <div className="field">
@@ -194,28 +162,8 @@ export function FileClaimPage() {
             </div>
           </div>
           <div className="actions">
-            <button
-              type="button"
-              className="button"
-              data-testid="download-statement"
-              onClick={() => void downloadStatement()}
-            >
-              Download Statement of Claim draft
-            </button>
-            <button
-              type="button"
-              className="button button-secondary"
-              data-testid="download-sheet"
-              onClick={() => void downloadSheet()}
-            >
-              Download Information Sheet draft
-            </button>
+            <DownloadFormsButton />
           </div>
-          {draftError ? (
-            <p className="error" role="alert">
-              {draftError}
-            </p>
-          ) : null}
         </section>
         <DocumentTray />
         {amount !== null && amount > SMALL_CLAIMS_LIMIT ? (

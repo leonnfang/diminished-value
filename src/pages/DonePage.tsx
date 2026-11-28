@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom"
 import { useClaim } from "../claim-context"
+import { DownloadFormsButton } from "../components/DownloadFormsButton"
 import { formatMoney } from "../format"
 import { usePageTitle } from "../use-page-title"
 
@@ -57,6 +58,7 @@ export function DonePage() {
           </dd>
         </div>
       </dl>
+      {filing ? <DownloadFormsButton /> : null}
       {filing ? (
         <p>
           Outside this website, a practical sequence is to file in DC Small
