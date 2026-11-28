@@ -3,54 +3,67 @@ import { useNavigate } from "react-router-dom"
 import { useClaim } from "../claim-context"
 import { DocumentTray } from "../components/DocumentTray"
 import { ExternalLink } from "../components/ExternalLink"
-import { appraiserEmbedUrl, appraiserMapsUrl, appraiserQuery, mapPlace } from "../format"
+import { appraiserEmbedUrl, appraiserMapsUrl, appraiserQuery, savedZip, zipCode } from "../format"
 import { usePageTitle } from "../use-page-title"
 
-type PlacePoint = { lat: string; lon: string; label: string }
+type ZipPoint = { zip: string; lat: string; lon: string; label: string }
 
 export function AppraisalPage() {
   usePageTitle("Independent appraisal")
   const navigate = useNavigate()
   const { text, update } = useClaim()
-  const [placeDraft, setPlaceDraft] = useState(text.appraiserCity)
-  const [point, setPoint] = useState<PlacePoint | null>(null)
+  const initialZip = savedZip(text)
+  const [loadedZip] = useState(initialZip)
+  const [zipDraft, setZipDraft] = useState(initialZip)
+  const [point, setPoint] = useState<ZipPoint | null>(null)
   const [status, setStatus] = useState("")
-  const place = mapPlace(text.appraiserCity)
-  const query = appraiserQuery(text.appraiserCity)
-  const mapsUrl = appraiserMapsUrl(text.appraiserCity)
   const filing = text.path === "file"
+  const activeZip = point?.zip ?? initialZip
+  const query = activeZip ? appraiserQuery(activeZip) : ""
+  const mapsUrl = activeZip ? appraiserMapsUrl(activeZip) : ""
 
-  async function searchAppraisers(nextPlace: string) {
-    const queryPlace = nextPlace.trim() || "Washington, DC"
-    setPlaceDraft(nextPlace.trim())
-    update({ appraiserCity: nextPlace.trim() })
-    setStatus("Looking up that city or ZIP code…")
+  async function searchZip(raw: string) {
+    const zip = zipCode(raw)
+    setZipDraft(raw.trim())
+    if (!zip) {
+      setPoint(null)
+      setStatus("Enter a 5-digit ZIP code.")
+      return
+    }
+    update({ appraiserCity: zip })
+    setStatus("Finding appraisers near that ZIP code…")
     try {
-      const url = new URL("https://nominatim.openstreetmap.org/search")
-      url.searchParams.set("format", "json")
-      url.searchParams.set("limit", "1")
-      url.searchParams.set("countrycodes", "us")
-      url.searchParams.set("q", queryPlace)
-      const response = await fetch(url)
-      if (!response.ok) throw new Error("lookup failed")
-      const results = (await response.json()) as Array<{ lat: string; lon: string; display_name: string }>
-      const found = results[0]
-      if (!found) {
+      const response = await fetch(`https://api.zippopotam.us/us/${zip}`)
+      if (!response.ok) {
         setPoint(null)
-        setStatus("That city or ZIP code was not found in the United States. Try another one.")
+        setStatus("That ZIP code was not found. Try another 5-digit ZIP code.")
         return
       }
-      setPoint({ lat: found.lat, lon: found.lon, label: found.display_name })
+      const data = (await response.json()) as {
+        places?: Array<{ latitude: string; longitude: string; "place name": string; "state abbreviation": string }>
+      }
+      const place = data.places?.[0]
+      if (!place) {
+        setPoint(null)
+        setStatus("That ZIP code was not found. Try another 5-digit ZIP code.")
+        return
+      }
+      setPoint({
+        zip,
+        lat: place.latitude,
+        lon: place.longitude,
+        label: `${place["place name"]}, ${place["state abbreviation"]} ${zip}`,
+      })
       setStatus("")
     } catch {
       setPoint(null)
-      setStatus("The map search did not respond. Use the Google Maps button below.")
+      setStatus("The ZIP code lookup did not respond. Use the Google Maps button below if it is available.")
     }
   }
 
   useEffect(() => {
-    void searchAppraisers(text.appraiserCity)
-    // Search once for the city already saved from step 1.
+    if (initialZip) void searchZip(initialZip)
+    // Use a ZIP code already entered on an earlier step.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -76,53 +89,57 @@ export function AppraisalPage() {
         attorney or the court.
       </p>
       <section className="callout">
-        <h2>Find appraisers near you</h2>
+        <h2>Find appraisers near a ZIP code</h2>
         <p>
-          Enter your city or ZIP code. The map searches for appraisers around
-          that place. If you leave it blank, the search starts in Washington, DC.
+          {loadedZip && zipCode(zipDraft) === loadedZip
+            ? `Using ZIP code ${loadedZip} from earlier. You can change it.`
+            : "Enter a 5-digit ZIP code. The map then shows appraisers near that ZIP code."}
         </p>
         <div className="field">
-          <label htmlFor="mapCity">City or ZIP code</label>
+          <label htmlFor="mapZip">ZIP code</label>
           <input
-            id="mapCity"
-            maxLength={120}
-            placeholder="City or ZIP code"
-            value={placeDraft}
-            onChange={(event) => setPlaceDraft(event.target.value)}
+            id="mapZip"
+            inputMode="numeric"
+            autoComplete="postal-code"
+            maxLength={10}
+            placeholder="ZIP code"
+            value={zipDraft}
+            onChange={(event) => {
+              const next = event.target.value
+              setZipDraft(next)
+              if (zipCode(next)) void searchZip(next)
+            }}
             onKeyDown={(event) => {
               if (event.key === "Enter") {
                 event.preventDefault()
-                void searchAppraisers(placeDraft)
+                void searchZip(zipDraft)
               }
             }}
           />
         </div>
-        <button
-          type="button"
-          className="button"
-          data-testid="search-appraisers"
-          onClick={() => void searchAppraisers(placeDraft)}
-        >
-          Search appraisers
+        <button type="button" className="button" data-testid="search-appraisers" onClick={() => void searchZip(zipDraft)}>
+          Find appraisers
         </button>
         {status ? <p className="hint">{status}</p> : null}
         {point ? (
-          <iframe
-            key={`${point.lat},${point.lon}`}
-            className="map-frame"
-            title={`Appraisers near ${place}`}
-            src={appraiserEmbedUrl(point.lat, point.lon)}
-            referrerPolicy="no-referrer-when-downgrade"
-            data-testid="appraiser-map"
-          />
+          <>
+            <p className="hint">Appraisers near {point.label}.</p>
+            <iframe
+              key={`${point.zip}-${point.lat}`}
+              className="map-frame"
+              title={`Appraisers near ${point.zip}`}
+              src={appraiserEmbedUrl(point.zip, point.lat, point.lon)}
+              referrerPolicy="no-referrer-when-downgrade"
+              data-testid="appraiser-map"
+            />
+          </>
         ) : null}
-        <p className="hint">
-          Pins on the map are places Google lists for “{query}”. You choose who
-          to contact.
-        </p>
-        <ExternalLink className="button button-secondary" href={mapsUrl} testId="maps-link">
-          Open this search in Google Maps
-        </ExternalLink>
+        {mapsUrl ? (
+          <ExternalLink className="button button-secondary" href={mapsUrl} testId="maps-link">
+            Open appraisers near {activeZip} in Google Maps
+          </ExternalLink>
+        ) : null}
+        {query ? <p className="hint">Google search: {query}</p> : null}
       </section>
       <DocumentTray />
       <div className="actions">

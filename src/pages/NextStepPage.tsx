@@ -4,7 +4,7 @@ import { CourtLinkList } from "../components/CourtLinkList"
 import { DownloadFormsButton } from "../components/DownloadFormsButton"
 import { ExternalLink } from "../components/ExternalLink"
 import { SMALL_CLAIMS_LIMIT } from "../copy"
-import { appraiserMapsUrl, formatMoney } from "../format"
+import { appraiserMapsUrl, formatMoney, savedZip } from "../format"
 import { usePageTitle } from "../use-page-title"
 
 export function NextStepPage() {
@@ -13,7 +13,8 @@ export function NextStepPage() {
   const { text, files, amount, update } = useClaim()
   const money = amount === null ? "" : formatMoney(amount)
   const overSmallClaims = amount !== null && amount > SMALL_CLAIMS_LIMIT
-  const mapsUrl = appraiserMapsUrl(text.appraiserCity)
+  const zip = savedZip(text)
+  const mapsUrl = zip ? appraiserMapsUrl(zip) : ""
 
   return (
     <article className="page">
@@ -49,9 +50,11 @@ export function NextStepPage() {
             <Link className="button" to="/settlement">
               Review the email
             </Link>
-            <ExternalLink className="button button-secondary" href={mapsUrl}>
-              Search appraisers
-            </ExternalLink>
+            {mapsUrl ? (
+              <ExternalLink className="button button-secondary" href={mapsUrl}>
+                Appraisers near {zip}
+              </ExternalLink>
+            ) : null}
             <button
               type="button"
               className="button button-secondary"
@@ -118,9 +121,11 @@ export function NextStepPage() {
             <button type="button" className="button button-secondary" onClick={() => navigate("/file")}>
               Back to the forms
             </button>
-            <ExternalLink className="button button-secondary" href={mapsUrl}>
-              Search appraisers
-            </ExternalLink>
+            {mapsUrl ? (
+              <ExternalLink className="button button-secondary" href={mapsUrl}>
+                Appraisers near {zip}
+              </ExternalLink>
+            ) : null}
             <button
               type="button"
               className="button button-secondary"

@@ -37,23 +37,26 @@ export function formatBytes(size: number): string {
   return `${(size / (1024 * 1024)).toFixed(1)} MB`
 }
 
-export function mapPlace(city: string): string {
-  const place = city.trim().replace(/\s+/g, " ")
-  return place || "Washington, DC"
+export function zipCode(value: string): string {
+  return value.trim().match(/^(\d{5})(?:-\d{4})?$/)?.[1] ?? ""
 }
 
-export function appraiserQuery(city: string): string {
-  return `appraiser near ${mapPlace(city)}`
+export function savedZip(text: { appraiserCity: string; ownerZip: string }): string {
+  return zipCode(text.appraiserCity) || zipCode(text.ownerZip)
+}
+
+export function appraiserQuery(zip: string): string {
+  return `appraiser near ${zip}`
 }
 
 /** Google Maps search URL. No API key. */
-export function appraiserMapsUrl(city: string): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(appraiserQuery(city))}`
+export function appraiserMapsUrl(zip: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(appraiserQuery(zip))}`
 }
 
-/** Embedded appraiser search around a known point. No API key. */
-export function appraiserEmbedUrl(lat: string, lon: string): string {
-  return `https://maps.google.com/maps?q=${encodeURIComponent("appraiser")}&ll=${lat},${lon}&z=13&output=embed`
+/** Embedded search for appraisers around a ZIP code. No API key. */
+export function appraiserEmbedUrl(zip: string, lat: string, lon: string): string {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(appraiserQuery(zip))}&ll=${lat},${lon}&z=13&output=embed`
 }
 
 export function todayIso(): string {

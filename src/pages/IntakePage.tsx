@@ -164,15 +164,17 @@ export function IntakePage() {
           />
         </div>
         <div className="field">
-          <label htmlFor="appraiserCity">City for the appraiser map</label>
+          <label htmlFor="appraiserCity">ZIP code</label>
           <p className="hint" id="appraiserCity-hint">
-            Optional. The map later searches near this city. If you leave it
-            blank, the map starts near Washington, DC.
+            Optional. If you enter it here, the appraiser map uses this ZIP code.
           </p>
           <input
             id="appraiserCity"
             name="appraiserCity"
-            maxLength={120}
+            inputMode="numeric"
+            autoComplete="postal-code"
+            maxLength={10}
+            placeholder="ZIP code"
             value={text.appraiserCity}
             aria-describedby="appraiserCity-hint"
             onChange={(event) => update({ appraiserCity: event.target.value })}
