@@ -14,7 +14,7 @@ export function Progress() {
   if (index < 0) return null
 
   function openable(href: string): boolean {
-    if (href === "/intake" || href === "/path") return true
+    if (href === "/intro" || href === "/intake" || href === "/path") return true
     if (!text.path) return false
     if (href === "/settlement") return text.path === "settlement"
     if (href === "/file") return text.path === "file"

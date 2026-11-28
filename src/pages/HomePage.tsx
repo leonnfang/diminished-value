@@ -6,7 +6,7 @@ import { usePageTitle } from "../use-page-title"
 export function HomePage() {
   usePageTitle("DC courts")
   const { text, dirty } = useClaim()
-  const href = dirty ? resumeHref(text) : "/intake"
+  const href = dirty ? resumeHref(text) : "/intro"
 
   return (
     <article className="page page-wide home">

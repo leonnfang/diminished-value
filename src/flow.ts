@@ -2,6 +2,7 @@ import type { ClaimPath, TextDraft } from "./types"
 
 export function stepsFor(path: ClaimPath): { href: string; label: string }[] {
   const head = [
+    { href: "/intro", label: "Intro" },
     { href: "/intake", label: "Start" },
     { href: "/path", label: "Path" },
   ]
@@ -29,5 +30,5 @@ export function resumeHref(text: TextDraft): string {
   if (text.jurisdiction === "other") return "/outside-dc"
   if (text.path === "settlement") return "/settlement"
   if (text.path === "file") return "/file"
-  return "/intake"
+  return "/intro"
 }

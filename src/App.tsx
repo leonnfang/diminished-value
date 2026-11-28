@@ -6,6 +6,7 @@ import { AppraisalPage } from "./pages/AppraisalPage"
 import { FileClaimPage } from "./pages/FileClaimPage"
 import { HomePage } from "./pages/HomePage"
 import { DonePage } from "./pages/DonePage"
+import { IntroPage } from "./pages/IntroPage"
 import { IntakePage } from "./pages/IntakePage"
 import { NextStepPage } from "./pages/NextStepPage"
 import { OutsideDcPage } from "./pages/OutsideDcPage"
@@ -24,6 +25,7 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/intro" element={<IntroPage />} />
             <Route path="/intake" element={<IntakePage />} />
             <Route path="/jurisdiction" element={<Navigate to="/intake" replace />} />
             <Route
