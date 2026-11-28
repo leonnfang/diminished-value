@@ -18,13 +18,7 @@ export function IntakePage() {
   return (
     <article className="page">
       <p className="kicker">Step 1</p>
-      <h1>Where it happened, and what you have</h1>
-      <p className="note">
-        Nothing on this page is required. Leave any blank and add it on a later
-        step. Typed answers stay in this browser tab until you close it. Photos
-        and the invoice stay only until you refresh or close the tab. They are
-        not uploaded.
-      </p>
+      <h1>Where did the accident happen?</h1>
       <form
         className="stack"
         onSubmit={onSubmit}
@@ -33,11 +27,11 @@ export function IntakePage() {
         onDrop={(event) => event.preventDefault()}
       >
         <fieldset className="choice-set">
-          <legend>Where did the accident happen?</legend>
+          <legend className="sr-only">Where did the accident happen?</legend>
           <p className="hint">
-            Optional. This guide is for DC courts only. Choose Washington, DC to
-            continue in that guide. Choose somewhere else if the accident was not
-            in DC. You can also continue without choosing.
+            This is the first question. This guide is for DC courts only. Choose
+            Washington, DC to continue. Choose somewhere else if the accident was
+            not in DC. You can also continue without choosing.
           </p>
           <label className={text.jurisdiction === "dc" ? "choice choice-checked" : "choice"}>
             <input
@@ -82,6 +76,12 @@ export function IntakePage() {
             </div>
           ) : null}
         </fieldset>
+        <p className="note">
+          Nothing on this page is required. Leave any blank and add it on a later
+          step. Typed answers stay in this browser tab until you close it. Photos
+          and the invoice stay only until you refresh or close the tab. They are
+          not uploaded.
+        </p>
         <div className="field">
           <label htmlFor="ownerName">Your name</label>
           <input
