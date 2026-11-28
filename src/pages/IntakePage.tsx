@@ -17,35 +17,8 @@ export function IntakePage() {
 
   return (
     <article className="page">
-      <p className="kicker">Step 1 · DC courts only</p>
-      <h1>Start with what happened</h1>
-      <section className="intro">
-        <h2>What you may already have been through</h2>
-        <p>
-          The car was damaged. A body shop repaired it. An insurance company may
-          already have paid the repair bill. After all of that, the car can still
-          be worth less than a similar car that was never in an accident. That
-          gap is called diminished value.
-        </p>
-        <p>
-          People in this spot are often unsure what to do next. Some want to ask
-          the insurance company to pay the remaining loss. Some want to know how
-          a case in the District of Columbia courts works, including DC Small
-          Claims.
-        </p>
-        <h2>How this guide helps</h2>
-        <p>
-          This is a diminished-value guide for DC courts only. It helps you write
-          down the accident, draft a settlement email, look for an appraiser, and,
-          if you choose the court path, download draft small-claims papers filled
-          in from your answers.
-        </p>
-        <p>
-          It is not a law firm. It does not calculate your loss, file a case, or
-          promise a result. If the accident was not in Washington, DC, this guide
-          stops. It does not cover other courts.
-        </p>
-      </section>
+      <p className="kicker">Step 1</p>
+      <h1>Where it happened, and what you have</h1>
       <p className="note">
         Nothing on this page is required. Leave any blank and add it on a later
         step. Typed answers stay in this browser tab until you close it. Photos
@@ -59,6 +32,56 @@ export function IntakePage() {
         onDragOver={(event) => event.preventDefault()}
         onDrop={(event) => event.preventDefault()}
       >
+        <fieldset className="choice-set">
+          <legend>Where did the accident happen?</legend>
+          <p className="hint">
+            Optional. This guide is for DC courts only. Choose Washington, DC to
+            continue in that guide. Choose somewhere else if the accident was not
+            in DC. You can also continue without choosing.
+          </p>
+          <label className={text.jurisdiction === "dc" ? "choice choice-checked" : "choice"}>
+            <input
+              type="radio"
+              name="jurisdiction"
+              value="dc"
+              checked={text.jurisdiction === "dc"}
+              onChange={() => update({ jurisdiction: "dc" })}
+            />
+            <span>
+              <span className="choice-title">Washington, DC</span>
+              <span className="choice-body">
+                Continue in the diminished-value guide for DC courts.
+              </span>
+            </span>
+          </label>
+          <label className={text.jurisdiction === "other" ? "choice choice-checked" : "choice"}>
+            <input
+              type="radio"
+              name="jurisdiction"
+              value="other"
+              checked={text.jurisdiction === "other"}
+              onChange={() => update({ jurisdiction: "other" })}
+            />
+            <span>
+              <span className="choice-title">Somewhere else</span>
+              <span className="choice-body">
+                This guide stops. It does not cover other courts.
+              </span>
+            </span>
+          </label>
+          {text.jurisdiction === "other" ? (
+            <div className="field">
+              <label htmlFor="otherPlace">Where did it happen?</label>
+              <input
+                id="otherPlace"
+                name="otherPlace"
+                maxLength={160}
+                value={text.otherPlace}
+                onChange={(event) => update({ otherPlace: event.target.value })}
+              />
+            </div>
+          ) : null}
+        </fieldset>
         <div className="field">
           <label htmlFor="ownerName">Your name</label>
           <input
@@ -182,56 +205,6 @@ export function IntakePage() {
           onAdd={(list) => addFiles("invoice", list)}
           onRemove={(id) => removeFile("invoice", id)}
         />
-        <fieldset className="choice-set">
-          <legend>Where did the accident happen?</legend>
-          <p className="hint">
-            Optional. This guide is for DC courts only. Choose Washington, DC to
-            continue in that guide. Choose somewhere else if the accident was not
-            in DC. You can also continue without choosing.
-          </p>
-          <label className={text.jurisdiction === "dc" ? "choice choice-checked" : "choice"}>
-            <input
-              type="radio"
-              name="jurisdiction"
-              value="dc"
-              checked={text.jurisdiction === "dc"}
-              onChange={() => update({ jurisdiction: "dc" })}
-            />
-            <span>
-              <span className="choice-title">Washington, DC</span>
-              <span className="choice-body">
-                Continue in the diminished-value guide for DC courts.
-              </span>
-            </span>
-          </label>
-          <label className={text.jurisdiction === "other" ? "choice choice-checked" : "choice"}>
-            <input
-              type="radio"
-              name="jurisdiction"
-              value="other"
-              checked={text.jurisdiction === "other"}
-              onChange={() => update({ jurisdiction: "other" })}
-            />
-            <span>
-              <span className="choice-title">Somewhere else</span>
-              <span className="choice-body">
-                This guide stops. It does not cover other courts.
-              </span>
-            </span>
-          </label>
-          {text.jurisdiction === "other" ? (
-            <div className="field">
-              <label htmlFor="otherPlace">Where did it happen?</label>
-              <input
-                id="otherPlace"
-                name="otherPlace"
-                maxLength={160}
-                value={text.otherPlace}
-                onChange={(event) => update({ otherPlace: event.target.value })}
-              />
-            </div>
-          ) : null}
-        </fieldset>
         <div className="actions">
           <button type="button" className="button button-secondary" onClick={() => navigate("/")}>
             Back

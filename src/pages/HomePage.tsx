@@ -9,20 +9,35 @@ export function HomePage() {
   const href = dirty ? resumeHref(text) : "/intake"
 
   return (
-    <article className="page page-wide">
-      <p className="kicker">Diminished value · DC courts only</p>
-      <h1>A diminished-value guide for DC courts only</h1>
-      <p className="lede">
-        After a repair, a car can be worth less than a similar car that was never
-        in an accident. This guide is only for that kind of loss when the
-        accident was in Washington, DC. It walks you toward a settlement email
-        or the DC Courts small-claims path.
-      </p>
-      <p>
-        It is not a law firm. It does not calculate your loss, file a case, or
-        promise a result. It does not cover courts outside the District of
-        Columbia.
-      </p>
+    <article className="page page-wide home">
+      <h1>Start with what happened</h1>
+      <div className="copy">
+        <p>
+          The car was damaged. A body shop repaired it. An insurance company may
+          already have paid the repair bill. After that, the car can still be
+          worth less than a similar car that was never in an accident. That gap
+          is called diminished value.
+        </p>
+        <p>
+          People in this spot are often unsure what to do next. Some want to ask
+          the insurance company to pay the remaining loss. Some want to know how
+          a case in the District of Columbia courts works, including DC Small
+          Claims.
+        </p>
+        <p>
+          This guide helps you write down the accident, draft a settlement
+          email, look for an appraiser, and, if you choose the court path,
+          download draft small-claims papers filled in from your answers. It is
+          only for accidents in Washington, DC.
+        </p>
+      </div>
+      <aside className="disclaimer-callout">
+        <p>It is not a law firm.</p>
+        <p>
+          It does not calculate your loss, file a case, or promise a result. It
+          does not cover courts outside the District of Columbia.
+        </p>
+      </aside>
       <ol className="steps-preview">
         <li>
           <strong>Tell the story</strong>
@@ -34,7 +49,7 @@ export function HomePage() {
         </li>
         <li>
           <strong>Look for an appraiser</strong>
-          <span>A map on the page searches for appraisers near you.</span>
+          <span>A map searches for appraisers in the city or ZIP code you enter.</span>
         </li>
         <li>
           <strong>Finish</strong>

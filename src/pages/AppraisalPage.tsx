@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useClaim } from "../claim-context"
 import { DocumentTray } from "../components/DocumentTray"
@@ -6,28 +6,59 @@ import { ExternalLink } from "../components/ExternalLink"
 import { appraiserEmbedUrl, appraiserMapsUrl, appraiserQuery, mapPlace } from "../format"
 import { usePageTitle } from "../use-page-title"
 
-const PLACE_EXAMPLES = ["20001", "20009", "Arlington, VA", "21201"]
+type PlacePoint = { lat: string; lon: string; label: string }
 
 export function AppraisalPage() {
   usePageTitle("Independent appraisal")
   const navigate = useNavigate()
   const { text, update } = useClaim()
   const [placeDraft, setPlaceDraft] = useState(text.appraiserCity)
+  const [point, setPoint] = useState<PlacePoint | null>(null)
+  const [status, setStatus] = useState("")
   const place = mapPlace(text.appraiserCity)
   const query = appraiserQuery(text.appraiserCity)
   const mapsUrl = appraiserMapsUrl(text.appraiserCity)
   const filing = text.path === "file"
 
-  function showPlace(nextPlace: string) {
-    setPlaceDraft(nextPlace)
-    update({ appraiserCity: nextPlace })
+  async function searchAppraisers(nextPlace: string) {
+    const queryPlace = nextPlace.trim() || "Washington, DC"
+    setPlaceDraft(nextPlace.trim())
+    update({ appraiserCity: nextPlace.trim() })
+    setStatus("Looking up that city or ZIP code…")
+    try {
+      const url = new URL("https://nominatim.openstreetmap.org/search")
+      url.searchParams.set("format", "json")
+      url.searchParams.set("limit", "1")
+      url.searchParams.set("countrycodes", "us")
+      url.searchParams.set("q", queryPlace)
+      const response = await fetch(url)
+      if (!response.ok) throw new Error("lookup failed")
+      const results = (await response.json()) as Array<{ lat: string; lon: string; display_name: string }>
+      const found = results[0]
+      if (!found) {
+        setPoint(null)
+        setStatus("That city or ZIP code was not found in the United States. Try another one.")
+        return
+      }
+      setPoint({ lat: found.lat, lon: found.lon, label: found.display_name })
+      setStatus("")
+    } catch {
+      setPoint(null)
+      setStatus("The map search did not respond. Use the Google Maps button below.")
+    }
   }
+
+  useEffect(() => {
+    void searchAppraisers(text.appraiserCity)
+    // Search once for the city already saved from step 1.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <article className="page">
       <p className="kicker">{filing ? "Before you file" : "Support the amount"}</p>
       <h1>An appraisal is the usual proof of the dollar loss</h1>
-      <p className="lede">
+      <p>
         A body-shop invoice shows what the repair cost. It does not, by itself,
         show how much the car's market value changed. An independent appraisal is
         the usual way to prove that dollar loss.
@@ -47,51 +78,49 @@ export function AppraisalPage() {
       <section className="callout">
         <h2>Find appraisers near you</h2>
         <p>
-          Type a city or a ZIP code. The map moves to that place. For example,
-          20001, 20009, Arlington, VA, or 21201. The button under the map opens
-          Google Maps for <strong>{query}</strong>.
+          Enter your city or ZIP code. The map searches for appraisers around
+          that place. If you leave it blank, the search starts in Washington, DC.
         </p>
         <div className="field">
           <label htmlFor="mapCity">City or ZIP code</label>
           <input
             id="mapCity"
             maxLength={120}
-            placeholder="20001 or Arlington, VA"
+            placeholder="City or ZIP code"
             value={placeDraft}
             onChange={(event) => setPlaceDraft(event.target.value)}
-            onBlur={() => update({ appraiserCity: placeDraft })}
             onKeyDown={(event) => {
               if (event.key === "Enter") {
                 event.preventDefault()
-                showPlace(placeDraft)
+                void searchAppraisers(placeDraft)
               }
             }}
           />
         </div>
-        <div className="place-choices">
-          {PLACE_EXAMPLES.map((example) => (
-            <button
-              key={example}
-              type="button"
-              className={place === example ? "text-button place-choice place-choice-on" : "text-button place-choice"}
-              onClick={() => showPlace(example)}
-            >
-              {example}
-            </button>
-          ))}
-        </div>
-        <button type="button" className="button button-secondary" onClick={() => showPlace(placeDraft)}>
-          Show this place
+        <button
+          type="button"
+          className="button"
+          data-testid="search-appraisers"
+          onClick={() => void searchAppraisers(placeDraft)}
+        >
+          Search appraisers
         </button>
-        <iframe
-          key={place}
-          className="map-frame"
-          title={`Map of ${place}`}
-          src={appraiserEmbedUrl(place)}
-          referrerPolicy="no-referrer-when-downgrade"
-          data-testid="appraiser-map"
-        />
-        <ExternalLink className="button" href={mapsUrl} testId="maps-link">
+        {status ? <p className="hint">{status}</p> : null}
+        {point ? (
+          <iframe
+            key={`${point.lat},${point.lon}`}
+            className="map-frame"
+            title={`Appraisers near ${place}`}
+            src={appraiserEmbedUrl(point.lat, point.lon)}
+            referrerPolicy="no-referrer-when-downgrade"
+            data-testid="appraiser-map"
+          />
+        ) : null}
+        <p className="hint">
+          Pins on the map are places Google lists for “{query}”. You choose who
+          to contact.
+        </p>
+        <ExternalLink className="button button-secondary" href={mapsUrl} testId="maps-link">
           Open this search in Google Maps
         </ExternalLink>
       </section>
