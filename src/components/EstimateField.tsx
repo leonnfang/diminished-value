@@ -11,8 +11,7 @@ export function EstimateField({ error }: { error?: string }) {
     <div className={error ? "field field-invalid" : "field"}>
       <label htmlFor="estimate">Your estimate</label>
       <p className="hint" id={hintId}>
-        Type the dollar amount you want to use. This is a placeholder you enter.
-        This website did not calculate it, and it is not a legally reliable number.
+        Type the placeholder dollar amount you want to use.
       </p>
       <input
         id="estimate"
@@ -31,7 +30,7 @@ export function EstimateField({ error }: { error?: string }) {
       />
       <p className="hint" id={previewId}>
         {amount !== null
-          ? `${formatMoney(amount)} is the amount you typed. This website did not calculate it.`
+          ? formatMoney(amount)
           : "Example: 1800 or 1800.00. Do not include words."}
       </p>
       {error ? (

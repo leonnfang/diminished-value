@@ -8,37 +8,23 @@ export function IntroPage() {
   return (
     <article className="page home">
       <p className="kicker">Intro</p>
-      <h1>What you may already have been through</h1>
+      <h1>Tell us what happened</h1>
       <div className="copy">
+        <p>Your car was damaged.</p>
         <p>
-          The car was damaged. A body shop repaired it. An insurance company may
-          already have paid the repair bill. After that, the car can still be
-          worth less than a similar car that was never in an accident. That gap
-          is called diminished value.
+          After that, your car can still be worth less than a similar car that
+          was never in an accident.
         </p>
+        <p>This gap is called diminished value.</p>
         <p>
-          People in this spot are often unsure what to do next. Some want to ask
-          the insurance company to pay the remaining loss. Some want to know how
-          a case in the District of Columbia courts works, including DC Small
-          Claims.
-        </p>
-        <h2>How this guide helps</h2>
-        <p>
-          This is a diminished-value guide for DC courts only. It helps you write
-          down the accident, draft a settlement email, look for an appraiser, and,
-          if you choose the court path, download draft small-claims papers filled
-          in from your answers.
-        </p>
-        <p>
-          If the accident was not in Washington, DC, this guide stops. It does
-          not cover other courts.
+          After the Repair is a guide to help you organize information about the
+          accident, draft a settlement email, look for an appraiser, and—if
+          necessary—download draft small-claims papers from your submissions.
+          Currently, After the Repair only serves claims based in Washington, DC.
         </p>
       </div>
       <aside className="disclaimer-callout">
-        <p>It is not a law firm.</p>
-        <p>
-          It does not calculate your loss, file a case, or promise a result.
-        </p>
+        <p>After the Repair is not a law firm.</p>
       </aside>
       <div className="actions">
         <button type="button" className="button button-secondary" onClick={() => navigate("/")}>

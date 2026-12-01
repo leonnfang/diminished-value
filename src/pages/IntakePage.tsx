@@ -28,11 +28,6 @@ export function IntakePage() {
       >
         <fieldset className="choice-set">
           <legend className="sr-only">Where did the accident happen?</legend>
-          <p className="hint">
-            This is the first question. This guide is for DC courts only. Choose
-            Washington, DC to continue. Choose somewhere else if the accident was
-            not in DC. You can also continue without choosing.
-          </p>
           <label className={text.jurisdiction === "dc" ? "choice choice-checked" : "choice"}>
             <input
               type="radio"
@@ -43,9 +38,6 @@ export function IntakePage() {
             />
             <span>
               <span className="choice-title">Washington, DC</span>
-              <span className="choice-body">
-                Continue in the diminished-value guide for DC courts.
-              </span>
             </span>
           </label>
           <label className={text.jurisdiction === "other" ? "choice choice-checked" : "choice"}>
@@ -58,9 +50,6 @@ export function IntakePage() {
             />
             <span>
               <span className="choice-title">Somewhere else</span>
-              <span className="choice-body">
-                This guide stops. It does not cover other courts.
-              </span>
             </span>
           </label>
           {text.jurisdiction === "other" ? (
@@ -77,10 +66,10 @@ export function IntakePage() {
           ) : null}
         </fieldset>
         <p className="note">
-          Nothing on this page is required. Leave any blank and add it on a later
-          step. Typed answers stay in this browser tab until you close it. Photos
-          and the invoice stay only until you refresh or close the tab. They are
-          not uploaded.
+          Nothing on this page is required. Feel free to leave any fields blank
+          and add information in at a later step. Any typed answers stay in this
+          browser tab until you close out, while photos and invoices stay only
+          until you refresh or close the tab. They are not uploaded.
         </p>
         <div className="field">
           <label htmlFor="ownerName">Your name</label>
@@ -111,7 +100,8 @@ export function IntakePage() {
           <div className="field">
             <label htmlFor="insurer">Insurance company</label>
             <p className="hint" id="insurer-hint">
-              The company you might contact. This page does not notify them.
+              The company you might contact. After the Repair will not contact
+              them without your consent.
             </p>
             <input
               id="insurer"

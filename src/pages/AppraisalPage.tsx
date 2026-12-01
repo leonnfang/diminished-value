@@ -70,12 +70,8 @@ export function AppraisalPage() {
   return (
     <article className="page">
       <p className="kicker">{filing ? "Before you file" : "Support the amount"}</p>
-      <h1>An appraisal is the usual proof of the dollar loss</h1>
-      <p>
-        A body-shop invoice shows what the repair cost. It does not, by itself,
-        show how much the car's market value changed. An independent appraisal is
-        the usual way to prove that dollar loss.
-      </p>
+      <h1>Appraisal</h1>
+      <p>Find appraisers near you.</p>
       <p className="recommend">
         <span className="pill">Recommended</span>
         Finding an appraiser is recommended if you want to prove the amount. This
@@ -89,7 +85,7 @@ export function AppraisalPage() {
         attorney or the court.
       </p>
       <section className="callout">
-        <h2>Find appraisers near a ZIP code</h2>
+        <h2>Find appraisers near you</h2>
         <p>
           {loadedZip && zipCode(zipDraft) === loadedZip
             ? `Using ZIP code ${loadedZip} from earlier. You can change it.`

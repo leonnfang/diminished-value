@@ -7,7 +7,7 @@ export function stepsFor(path: ClaimPath): { href: string; label: string }[] {
     { href: "/path", label: "Path" },
   ]
   const tail = [
-    { href: "/next", label: "Next" },
+    { href: "/next", label: "Finalizing" },
     { href: "/done", label: "Done" },
   ]
   if (path === "file") {

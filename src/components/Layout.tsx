@@ -33,11 +33,12 @@ export function Layout() {
             </span>
             <span className="brand-text">
               <span className="brand-name">After the Repair</span>
-              <span className="brand-tag">Diminished value for DC courts only</span>
+              <span className="brand-tag">
+                Streamlining diminished value claims in DC small claims court
+              </span>
             </span>
           </Link>
           <div className="header-actions">
-            <p className="not-a-firm">Not a law firm</p>
             {dirty ? (
               <button type="button" className="text-button" onClick={startOver}>
                 Start over

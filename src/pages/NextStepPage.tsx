@@ -25,8 +25,7 @@ export function NextStepPage() {
           <p className="lede" data-testid="next-summary">
             You chose to ask {text.insurer.trim() || "the insurance company"} to
             settle. Send the draft yourself, with the amount you entered
-            {money ? ` (${money})` : ""}. This website did not calculate that
-            number.
+            {money ? ` (${money})` : ""}.
           </p>
           <ol className="plain-list">
             <li>
@@ -39,7 +38,8 @@ export function NextStepPage() {
             </li>
             <li>
               An independent appraisal is recommended for proving the amount.
-              Whether a court requires a licensed appraiser depends on the place.
+              Whether a court requires a licensed appraiser depends on the
+              jurisdiction.
             </li>
             <li>
               If you do not reach a settlement, you can look at filing in DC
@@ -75,9 +75,6 @@ export function NextStepPage() {
             You chose the court path. Suggested next step: file in DC Small
             Claims, serve the insurer, and bring the appraisal, photos, and
             invoice.
-            {money
-              ? ` The amount you entered is ${money}. This website did not calculate it.`
-              : ""}
           </p>
           {overSmallClaims ? (
             <p className="note">
@@ -88,8 +85,9 @@ export function NextStepPage() {
             </p>
           ) : (
             <p>
-              DC Courts describes Small Claims as $10,000 or less. Landing inside
-              that line does not decide the case for you.
+              Remember: the DC Courts website describes Small Claims as $10,000
+              or less, but landing inside that line does not decide the case for
+              you.
             </p>
           )}
           <ol className="plain-list">
@@ -112,8 +110,8 @@ export function NextStepPage() {
             </li>
           </ol>
           <p>
-            An independent appraisal is recommended for proving the amount.
-            Whether a court requires a licensed appraiser depends on the place.
+            Whether a court requires a licensed appraiser depends on the
+            jurisdiction.
           </p>
           <CourtLinkList />
           <div className="actions">
@@ -142,9 +140,8 @@ export function NextStepPage() {
       <section className="complete-banner">
         <h2>End the guide</h2>
         <p>
-          Finished opens a confirmation page. That means you have completed this
-          website. It does not file a case, send an email, or take any step with
-          the court or the insurer.
+          Proceed to the final step. Remember, After the Repair does not file a
+          case, send an email, or take any step with the court or the insurer.
         </p>
         <button
           type="button"

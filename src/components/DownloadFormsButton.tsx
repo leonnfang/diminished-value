@@ -27,7 +27,7 @@ export function DownloadFormsButton() {
         data-testid="download-forms"
         onClick={() => void onClick()}
       >
-        Download filled forms
+        Fill-out and download forms.
       </button>
       {error ? (
         <p className="error" role="alert">

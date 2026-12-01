@@ -15,11 +15,11 @@ export function DonePage() {
       <p className="kicker">Done · DC courts only</p>
       <div className="complete-banner">
         <p className="pill">Complete</p>
-        <h1>You have finished this guide</h1>
+        <h1>Thanks for using After the Repair</h1>
         <p>
-          There are no more steps on this website. Nothing was filed with DC
-          Courts, and no email was sent. The list below is a review of what is
-          in this tab.
+          Below is a summary of the information you have entered thus far. Feel
+          free to return to earlier steps and remember to refer to the DC Courts
+          website or contact an attorney for further guidance.
         </p>
       </div>
       <dl className="review" data-testid="done-review">
@@ -59,14 +59,7 @@ export function DonePage() {
         </div>
       </dl>
       {filing ? <DownloadFormsButton /> : null}
-      {filing ? (
-        <p>
-          Outside this website, a practical sequence is to file in DC Small
-          Claims if that is the right branch, serve the insurer, and bring the
-          appraisal, photos, and invoice. Use the official court forms. The PDFs
-          from the filing step are drafts.
-        </p>
-      ) : (
+      {filing ? null : (
         <p>
           Outside this website, the practical sequence is to copy the settlement
           email, send it yourself, and attach your photos and invoice. An

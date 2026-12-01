@@ -46,10 +46,6 @@ export function SettlementPage() {
     <article className="page">
       <p className="kicker">Settlement path</p>
       <h1>Draft a settlement email</h1>
-      <p className="lede">
-        This note uses what you entered. The dollar amount is yours. The site did
-        not calculate a legally reliable number, and it does not send the email.
-      </p>
       <form className="stack" onSubmit={onSubmit} noValidate>
         <EstimateField />
         <DocumentTray />

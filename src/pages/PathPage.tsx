@@ -13,14 +13,10 @@ export function PathPage() {
       <h1>Two ways to proceed in DC courts</h1>
       <p className="lede">
         As a general matter, District of Columbia law lets a vehicle owner seek
-        the loss in market value that can remain after a repair. People call that
-        diminished value. Whether it fits your accident, and for how much money,
-        is not something this website can decide.
-      </p>
-      <p>
-        Many people ask the insurance company to settle before they file anything.
-        You can also go straight to a court claim. Either path is available here,
-        and you can switch later.
+        the loss in market value that can remain after a repair. Depending on the
+        circumstances, some parties ask the insurance company to settle before
+        they file anything. You can also go straight to file a court claim.
+        Either path is available here, and you can switch later on.
       </p>
       <div className="path-grid">
         <section className={text.path === "settlement" ? "path-card path-card-selected" : "path-card"}>
@@ -28,8 +24,9 @@ export function PathPage() {
           <h2>Ask the insurer to settle</h2>
           <p>
             Draft an email from the details you entered and a dollar amount you
-            type in. You copy it and send it yourself. This is a request to the
-            insurance company, not a lawsuit.
+            choose, allowing you to easily copy the output into an email to the
+            insurance company. This is a request to the insurance company, not a
+            lawsuit.
           </p>
           <button
             type="button"
@@ -48,8 +45,8 @@ export function PathPage() {
           <h2>File a claim</h2>
           <p>
             See the difference between DC small claims and a regular civil claim,
-            with links to the court's own forms. This site does not file anything
-            for you.
+            with links to the court's own forms. After the Repair does not file
+            any materials for you.
           </p>
           <button
             type="button"

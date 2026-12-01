@@ -38,8 +38,6 @@ export function buildSettlementEmail(
       ? "I would like to settle the remaining loss in market value. I have not put a dollar figure in this note. Any number I send is my own estimate, not an appraisal, and it was not calculated by a website."
       : `I would like to settle the remaining loss in market value for ${formatMoney(amount)}. This figure is my own estimate. It is not an appraisal.`,
     "",
-    "An independent appraisal is the usual way to support a number like this. I can send one if I have it.",
-    "",
     "Please tell me how you would like to receive the photos, the invoice, and any appraisal.",
     "",
     "Thank you,",

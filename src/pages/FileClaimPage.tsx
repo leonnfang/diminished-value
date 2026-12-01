@@ -22,7 +22,7 @@ export function FileClaimPage() {
   return (
     <article className="page">
       <p className="kicker">Filing path</p>
-      <h1>Small claims, or a regular civil claim</h1>
+      <h1>Small claims vs. regular civil claims</h1>
       <p className="lede">
         These are two different ways to ask a DC court for money. This page
         describes what the DC Courts website says, in plain language. It is not
@@ -33,27 +33,28 @@ export function FileClaimPage() {
         <div>
           <h2>Small claims</h2>
           <p>
-            The DC Courts site describes Small Claims as cases seeking $10,000 or
-            less. It says the branch is less formal than other civil cases, and
-            that the process is set up so most people do not need a lawyer. That
-            same page says a business that files a small-claims case must have a
-            lawyer. This website is not deciding whether you need one.
+            The DC Courts website describes Small Claims as cases seeking $10,000
+            or less. It describes these claims as less formal than other civil
+            cases, and that the process is set up so most people do not need a
+            lawyer. Businesses filing a small-claims case must have a lawyer.
+            Please consult an attorney should you so choose.
           </p>
           <p>
-            To start, the court says you file a Statement of Claim and an
-            Information Sheet. The statement names the parties, says why you
-            believe you are owed money, and asks for an amount of $10,000 or less.
+            To begin, you must file a Statement of Claim and an Information Sheet.
+            The statement names the parties, says why you believe you are owed
+            money, and asks for an amount of $10,000 or less.
           </p>
         </div>
         <div>
           <h2>A regular civil claim</h2>
           <p>
-            The DC Courts site describes the Civil Actions branch as cases for
-            more than $10,000, along with some non-money cases. That is the
-            ordinary civil lawsuit. It is more formal than small claims. The Civil
-            Actions page also mentions a non-jury fast track for some vehicle
-            cases. If your amount is more than $10,000, read that page and confirm
-            where the case belongs. This site does not walk through that process.
+            The DC Courts website describes civil actions as cases for more than
+            $10,000, along with some non-monetary cases. These claims are
+            typically more formal than small claims. The website also mentions a
+            non-jury fast track for some vehicle cases. If your amount is more
+            than $10,000, refer to this information on the DC courts website and
+            confirm where your case belongs. After the Repair does not walk
+            through that process.
           </p>
         </div>
       </section>
@@ -61,13 +62,13 @@ export function FileClaimPage() {
       <form className="stack section-gap" onSubmit={onSubmit} noValidate>
         <EstimateField />
         <section>
-          <h2>Download filled forms</h2>
+          <h2>Fill-out and download forms.</h2>
           <p>
-            One PDF contains a Statement of Claim and a Small Claims Information
-            Sheet filled with the name, addresses, vehicle, story, and amount in
-            this tab. Blank lines stay blank. These are drafts for the DC courts
-            forms. They are not the official forms, and this website does not
-            file them.
+            These fields will generate one PDF containing a Statement of Claim and
+            a Small Claims Information Sheet filled with the name, addresses,
+            vehicle, description, and amount in this tab. Blank lines will remain
+            blank. These are drafts for the DC courts forms. They are not the
+            official forms, and After the Repair does not file them.
           </p>
           <div className="field-row">
             <div className="field">
@@ -185,10 +186,11 @@ export function FileClaimPage() {
         <section>
           <h2>Official forms and pages</h2>
           <p>
-            Use the court's own pages for current forms, fees, and hours. Fees and
-            forms change. The court's eFiling page says people without a lawyer
-            may file electronically, and that it is not required. The Small Claims
-            page also lists filing in person, by mail, and by drop box.
+            Use the DC court's own pages for current forms, fees, and hours, which
+            are all subject to change. The court's eFiling page says people
+            without a lawyer may file electronically, but that this is not
+            required. The Small Claims page also lists filing in person, by mail,
+            and by drop box.
           </p>
           <CourtLinkList />
         </section>
