@@ -26,7 +26,11 @@ export function HomePage() {
         </p>
       </div>
       <aside className="disclaimer-callout">
-        <p>After the Repair is not a law firm.</p>
+        <p>
+          After the Repair does not provide legal advice. Consult an attorney if
+          you have additional questions about your claim or want to confirm the
+          output provided here.
+        </p>
       </aside>
       <ol className="steps-preview">
         <li>
