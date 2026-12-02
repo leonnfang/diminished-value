@@ -24,7 +24,11 @@ export function IntroPage() {
         </p>
       </div>
       <aside className="disclaimer-callout">
-        <p>After the Repair is not a law firm.</p>
+        <p>
+          After the Repair does not provide legal advice. Consult an attorney if
+          you have additional questions about your claim or want to confirm the
+          output provided here.
+        </p>
       </aside>
       <div className="actions">
         <button type="button" className="button button-secondary" onClick={() => navigate("/")}>
